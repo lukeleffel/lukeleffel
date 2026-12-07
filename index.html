@@ -421,6 +421,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #C6AEE2;outline-offset:3p
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;}
 .reveal.in{opacity:1;transform:translateY(0);}
 </style>
+<style>
+/* menu section: photo tiles on top, menu tiles beneath */
+.mosaic--menu2{row-gap:8px;}
+.mosaic--menu .tile--ph{background:#E8E4DB;}
+.mosaic--menu .tile--ph img{object-fit:cover;mix-blend-mode:normal;width:100%;height:100%;margin:0;}
+.mosaic--menu .tile--ph::after{display:block;background:rgba(22,16,8,0);}
+.mosaic--menu .tile--ph:hover::after{background:rgba(22,16,8,.32);}
+.mosaic--menu .tile--ph:hover img{opacity:1;transform:scale(1.03);}
+.mosaic.mosaic--menu .tile--ph:hover .tile__label,.mosaic.mosaic--menu .tile--ph:focus-visible .tile__label{-webkit-text-fill-color:var(--bone);color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.5);}
+@media(min-width:641px){.mosaic--menu .tile.t3:nth-child(n){grid-column:span 6;}}
+/* testimonials */
+.tm{padding-bottom:0;}
+.tm__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.tm__card{background:#fff;border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:16px;margin:0;}
+.tm__stars{font-size:15px;letter-spacing:.14em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.tm__card blockquote{margin:0;font-size:18px;line-height:1.6;font-weight:300;color:var(--ink);flex:1;}
+.tm__card figcaption{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4;color:var(--stone);}
+.tm__card figcaption b{font-weight:600;color:var(--ink);}
+.tm__av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--ink);flex:none;}
+@media(max-width:900px){.tm__grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.tm__grid{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
 
@@ -546,18 +568,30 @@ a:focus-visible,button:focus-visible{outline:2px solid #C6AEE2;outline-offset:3p
     </div>
   </div>
   <!-- MENU GALLERIES: one tile per menu shoot. Cover photo = src, link = href. -->
-  <div class="mosaic mosaic--menu">
-    <a href="sycamoremenu.html" class="tile pad"><img src="https://images.pixieset.com/519613611/e2ead2be9182f76082831c68d644878d-xxlarge.jpg" alt="Sycamore menu photography" loading="lazy"><span class="tile__label">Sycamore</span></a>
-    <a href="onelinemenu.html" class="tile"><img src="https://images.pixieset.com/111748111/2e7ead65e68f6c3c7f23c5535c17efce-xxlarge.jpg" alt="One Line Coffee menu photography" loading="lazy"><span class="tile__label">One Line</span></a>
-    <a href="coffeeandconemenu.html" class="tile"><img src="https://images.pixieset.com/321183901/51528dd751642a933c52098c37bf863b-xxlarge.jpg" alt="Coffee &amp; Cone menu photography" loading="lazy"><span class="tile__label">Coffee &amp; Cone</span></a>
-    <a href="allbutone.html" class="tile pad"><img src="https://images.pixieset.com/851183901/28c9a9e429a1eb5ce5476c874c1fae75-xxlarge.jpg" alt="All But One menu photography" loading="lazy"><span class="tile__label">All But One</span></a>
+  <div class="mosaic mosaic--menu mosaic--menu2">
+    <a href="sycamoremenu.html" class="tile tile--ph"><img src="https://images.pixieset.com/519613611/84a4a866a0355332ac02992dc50fcd3e-xxlarge.jpg" alt="Sycamore menu photography" loading="lazy"><span class="tile__label">Sycamore</span></a>
+    <a href="emmettsmenu.html" class="tile tile--ph"><img src="https://images.pixieset.com/404887611/0ab55f5238c0d50ccc4b614c9d1c9440-xxlarge.jpg" alt="Emmett's Cafe menu photography" loading="lazy"><span class="tile__label">Emmett&rsquo;s</span></a>
+    <a href="onelinemenu.html" class="tile t3"><img src="https://images.pixieset.com/111748111/2e7ead65e68f6c3c7f23c5535c17efce-xxlarge.jpg" alt="One Line Coffee menu photography" loading="lazy"><span class="tile__label">One Line</span></a>
+    <a href="coffeeandconemenu.html" class="tile t3"><img src="https://images.pixieset.com/321183901/51528dd751642a933c52098c37bf863b-xxlarge.jpg" alt="Coffee &amp; Cone menu photography" loading="lazy"><span class="tile__label">Coffee &amp; Cone</span></a>
   </div>
 </section>
+
+<section class="feature reveal tm" id="kind-words">
+  <div class="feature__head"><div><h2 class="feature__hed">Kind <span class="accent">Words</span></h2></div></div>
+  <div class="tm__grid">
+    <figure class="tm__card"><div class="tm__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>The photos turned out amazing and captured the shop perfectly!</blockquote><figcaption><span class="tm__av">A</span><span><b>Alyssa L.</b><br>Coffee + Cone</span></figcaption></figure>
+    <figure class="tm__card"><div class="tm__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>WOW! My jaw dropped as soon as I opened the link.</blockquote><figcaption><span class="tm__av">M</span><span><b>Mariah B.</b><br>All But One</span></figcaption></figure>
+    <figure class="tm__card"><div class="tm__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Absolutely stunning, you captured the space perfectly!</blockquote><figcaption><span class="tm__av">N</span><span><b>Nan M.</b><br>Thrive Companies</span></figcaption></figure>
+    <figure class="tm__card"><div class="tm__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>You captured Taste of Downtown and Downtown really well.</blockquote><figcaption><span class="tm__av">M</span><span><b>Matt M.</b><br>Taste of Downtown</span></figcaption></figure>
+    <figure class="tm__card"><div class="tm__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Wow, these are great Luke! Thank you!!</blockquote><figcaption><span class="tm__av">B</span><span><b>Ben K.</b><br>Emmett&rsquo;s</span></figcaption></figure>
+    <figure class="tm__card"><div class="tm__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>They turned out great!</blockquote><figcaption><span class="tm__av">Z</span><span><b>Zach D.</b><br>One Line Coffee</span></figcaption></figure>
+  </div>
+</section>
+
 
 <section class="feature reveal" id="events">
   <div class="feature__head">
     <div>
-      <span class="feature__eyebrow">Also available</span>
       <h2 class="feature__hed">Event <span class="accent">Photography</span></h2>
     </div>
     <div class="feature__copy">
@@ -579,7 +613,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #C6AEE2;outline-offset:3p
 <section class="feature reveal" id="portraits">
   <div class="feature__head">
     <div>
-      <span class="feature__eyebrow">Also available</span>
       <h2 class="feature__hed">Portrait <span class="accent">Photography</span></h2>
     </div>
     <div class="feature__copy">
